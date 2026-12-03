@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { OptionalSignIn } from "@/components/account-access";
 import { createUserClient } from "@/lib/supabase/userClient";
 import { subscribeToNewsletter } from "@/app/actions/newsletter";
+import { MUNJEZ_EVENTS, trackEventOnce } from "@/lib/analytics/client";
 
 type SocialLinks = { x: string; instagram: string; linkedin: string; tiktok: string };
 
@@ -152,6 +153,7 @@ export function SiteHeader() {
 type NewsletterStatus = "idle" | "submitting" | "success" | "error";
 
 export function Newsletter() {
+  const pathname = usePathname() ?? "/";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
@@ -180,6 +182,7 @@ export function Newsletter() {
       return;
     }
 
+    trackEventOnce(MUNJEZ_EVENTS.newsletterSubscribe, "form", { form_location: pathname });
     setStatus("success");
     setName("");
     setEmail("");

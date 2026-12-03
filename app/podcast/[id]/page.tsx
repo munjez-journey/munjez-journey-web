@@ -59,7 +59,7 @@ export default async function DynamicPodcastPage({
           </div>
         </header>
 
-        {item.audio_url && <AudioPlayer audioUrl={item.audio_url} imageUrl={item.image_url} title={item.title} />}
+        {item.audio_url && <AudioPlayer audioUrl={item.audio_url} imageUrl={item.image_url} title={item.title} episodeId={String(item.id)} />}
       </article>
     </PageFrame>
   );

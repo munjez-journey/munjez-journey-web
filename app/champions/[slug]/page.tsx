@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabaseClient";
 import MarkdownContent from "../../articles/MarkdownContent";
 import LikeButton from "../../articles/LikeButton";
 import BookmarkButton from "../../articles/BookmarkButton";
+import { ChampionTracker } from "@/components/analytics/ContentTrackers";
 
 export const dynamic = "force-dynamic";
 
@@ -83,6 +84,7 @@ export default async function ChampionStoryPage({
         <div className="article-body">
           <MarkdownContent content={champion.story_content ?? ""} />
         </div>
+        <ChampionTracker slug={slug} name={champion.name ?? ""} />
       </article>
     </PageFrame>
   );

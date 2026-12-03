@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { createUserClient } from "@/lib/supabase/userClient";
+import { MUNJEZ_EVENTS, trackEventOnce } from "@/lib/analytics/client";
 
 type Mode = "login" | "signup";
 
@@ -61,6 +62,8 @@ export default function TasksAuthScreen({
       setError("تعذّر إنشاء الحساب. تأكد من صحة البريد وأن كلمة المرور 6 أحرف على الأقل.");
       return;
     }
+
+    trackEventOnce(MUNJEZ_EVENTS.signUp, data.user.id, { method: "email" });
 
     // إنشاء صف الملف الشخصي — قد يفشل بصمت إن كان الحساب بانتظار تأكيد
     // البريد الإلكتروني (لا توجد جلسة فعّالة بعد)، وفي هذه الحالة يُفضَّل
