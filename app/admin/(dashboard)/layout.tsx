@@ -6,8 +6,10 @@ import Link from "next/link";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
 import { sections } from "../_lib/sections";
+import { markDeviceAsAdmin } from "@/lib/analytics/client";
 
 const navItems = [
+  { label: "الإحصائيات", href: "/admin/analytics" },
   ...Object.values(sections).map((section) => ({
     label: section.label,
     href: section.basePath,
@@ -69,6 +71,7 @@ export default function DashboardLayout({
       if (cancelled) return;
 
       if (result === "admin") {
+        markDeviceAsAdmin(); // استبعاد جهاز المدير من الإحصائيات
         setChecking(false);
       } else if (result === "no-session") {
         router.replace("/admin/login");

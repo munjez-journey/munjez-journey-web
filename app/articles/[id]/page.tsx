@@ -8,6 +8,7 @@ import MarkdownContent from "../MarkdownContent";
 import { normalizeSpacing } from "@/lib/articleSpacing";
 import LikeButton from "../LikeButton";
 import BookmarkButton from "../BookmarkButton";
+import { ArticleTracker } from "@/components/analytics/ContentTrackers";
 
 export const dynamic = "force-dynamic";
 
@@ -88,6 +89,7 @@ export default async function DynamicArticlePage({
             highlightFirst={article.highlight_first_paragraph !== false}
           />
         </div>
+        <ArticleTracker articleId={article.id} title={article.title ?? ""} />
       </article>
     </PageFrame>
   );

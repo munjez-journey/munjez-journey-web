@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, RotateCw } from "lucide-react";
+import { MUNJEZ_EVENTS, trackEventOnce } from "@/lib/analytics/client";
 
 const REWIND_SECONDS = 15;
 const FORWARD_SECONDS = 15;
@@ -18,10 +19,12 @@ export default function AudioPlayer({
   audioUrl,
   imageUrl,
   title,
+  episodeId,
 }: {
   audioUrl: string;
   imageUrl: string | null;
   title: string;
+  episodeId?: string;
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const isSeekingRef = useRef(false);
@@ -42,9 +45,17 @@ export default function AudioPlayer({
       if (!isSeekingRef.current) setCurrentTime(audio.currentTime);
     };
     const onLoadedMetadata = () => setDuration(audio.duration);
-    const onPlay = () => setIsPlaying(true);
+    const trackKey = episodeId ?? audioUrl;
+    const trackParams = { episode_id: trackKey, episode_title: title.slice(0, 100) };
+    const onPlay = () => {
+      setIsPlaying(true);
+      trackEventOnce(MUNJEZ_EVENTS.podcastPlay, trackKey, trackParams);
+    };
     const onPause = () => setIsPlaying(false);
-    const onEnded = () => setIsPlaying(false);
+    const onEnded = () => {
+      setIsPlaying(false);
+      trackEventOnce(MUNJEZ_EVENTS.podcastComplete, trackKey, trackParams);
+    };
     const onError = () => setError(true);
 
     audio.addEventListener("timeupdate", onTimeUpdate);

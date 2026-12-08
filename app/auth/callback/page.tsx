@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createUserClient } from "@/lib/supabase/userClient";
+import { trackOAuthSignUpIfNew } from "@/components/analytics/ContentTrackers";
 
 function AuthCallbackContent() {
   const router = useRouter();
@@ -16,6 +17,7 @@ function AuthCallbackContent() {
 
     const { data: subscription } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session && !cancelled) {
+        trackOAuthSignUpIfNew(session.user);
         router.replace(next);
       }
     });
@@ -27,6 +29,7 @@ function AuthCallbackContent() {
         return;
       }
       if (data.session) {
+        trackOAuthSignUpIfNew(data.session.user);
         router.replace(next);
       }
     });
